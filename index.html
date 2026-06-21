@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestão de Vendas - Dashboard</title>
+    <style>
+        /* Configurações Gerais e Fundo Moderno */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { 
+            background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%); 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            padding: 40px 20px; 
+        }
+
+        /* Cabeçalho */
+        header { text-align: center; margin-bottom: 40px; }
+        header h1 { color: #1e293b; font-size: 2.5rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 10px; }
+        header .subtitle { color: #64748b; font-size: 1.1rem; font-weight: 500; }
+
+        /* Container dos Cards (Dashboard) */
+        .menu-container { 
+            display: flex; 
+            justify-content: center; 
+            gap: 25px; 
+            max-width: 1000px; 
+            width: 100%; 
+            flex-wrap: wrap; 
+        }
+
+        /* Estilização Base dos Cards */
+        .card { 
+            background: #ffffff; 
+            padding: 35px 25px; 
+            border-radius: 16px; 
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05); 
+            width: 280px; 
+            text-decoration: none; 
+            color: #334155; 
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            text-align: center; 
+            position: relative; 
+            overflow: hidden; 
+        }
+
+        /* Efeitos de Hover nos Cards */
+        .card:hover { 
+            transform: translateY(-8px); 
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); 
+        }
+
+        /* Ícones dos Cards */
+        .card-icon { font-size: 3rem; margin-bottom: 15px; transition: transform 0.3s ease; }
+        .card:hover .card-icon { transform: scale(1.15); }
+
+        /* Títulos e Textos dos Cards */
+        .card h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 10px; }
+        .card p { color: #64748b; font-size: 0.95rem; line-height: 1.5; }
+
+        /* Cores Temáticas de cada Card (Bordas e Títulos) */
+        .card.salesman { border-top: 5px solid #10b981; }
+        .card.salesman h2 { color: #10b981; }
+        
+        .card.customer { border-top: 5px solid #0ea5e9; }
+        .card.customer h2 { color: #0ea5e9; }
+        
+        .card.orders { border-top: 5px solid #8b5cf6; }
+        .card.orders h2 { color: #8b5cf6; }
+
+        /* Rodapé de Créditos Super Elegante */
+        footer { 
+            margin-top: 50px; 
+            background: rgba(255, 255, 255, 0.8); 
+            backdrop-filter: blur(8px); 
+            padding: 20px 40px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); 
+            display: flex; 
+            gap: 40px; 
+            align-items: center; 
+            justify-content: center; 
+            flex-wrap: wrap; 
+            border: 1px solid rgba(226, 232, 240, 0.8); 
+        }
+        .info-group { display: flex; align-items: center; gap: 8px; color: #475569; font-size: 0.95rem; }
+        .info-group strong { color: #1e293b; font-weight: 600; }
+        .info-tag { background: #e2e8f0; padding: 4px 10px; border-radius: 20px; font-weight: bold; font-size: 0.85rem; color: #475569; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>📦 Sistema de Gestão de Vendas</h1>
+        <p class="subtitle">Trabalho Final da Disciplina de Desenvolvimento Web</p>
+    </header>
+
+    <div class="menu-container">
+        <a href="SalesmanServlet?acao=listar" class="card salesman">
+            <div class="card-icon">👤</div>
+            <h2>Vendedores</h2>
+            <p>Gerenciar dados e comissões dos profissionais de vendas (Salesman).</p>
+        </a>
+
+        <a href="CustomerServlet?acao=listar" class="card customer">
+            <div class="card-icon">👥</div>
+            <h2>Clientes</h2>
+            <p>Controle do cadastro de compradores e perfis de atendimento (Customer).</p>
+        </a>
+        
+        <a href="OrdersServlet?acao=listar" class="card orders">
+            <div class="card-icon">🛍️</div>
+            <h2>Ordens de Venda</h2>
+            <p>Faturamento de novos pedidos e consolidação de históricos (Orders).</p>
+        </a>
+    </div>
+
+    <footer>
+        <div class="info-group">
+            <span class="info-tag">MÓDULO</span>
+            <span><strong>CBTSW1</strong></span>
+        </div>
+        <div class="info-group">
+            <span>👨‍🏫 <strong>Professor:</strong> Tuler Moraes</span>
+        </div>
+        <div class="info-group">
+            <span>👥 <strong>Desenvolvido por:</strong> Laryssa Barbosa & Isabela Salgueiro</span>
+        </div>
+    </footer>
+
+</body>
+</html>

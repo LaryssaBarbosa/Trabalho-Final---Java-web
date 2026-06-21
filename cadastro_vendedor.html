@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Vendedor</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 50px; }
+        .form-group { margin-bottom: 15px; width: 300px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="text"] { width: 100%; padding: 8px; box-sizing: border-box; }
+        button { padding: 10px 15px; background-color: #4CAF50; color: white; border: none; cursor: pointer; border-radius: 4px; }
+        button:hover { background-color: #45a049; }
+        .btn-voltar { background-color: #999; margin-left: 10px; text-decoration: none; padding: 10px 15px; color: white; border-radius: 4px; display: inline-block; }
+    </style>
+</head>
+<body>
+
+    <h2 id="tituloPagina">Cadastrar Vendedor</h2>
+
+    <form action="SalesmanServlet" method="post">
+        <input type="hidden" id="txtId" name="txtId">
+
+        <div class="form-group">
+            <label for="txtNome">Nome:</label>
+            <input type="text" id="txtNome" name="txtNome" required>
+        </div>
+
+        <div class="form-group">
+            <label for="txtCidade">Cidade:</label>
+            <input type="text" id="txtCidade" name="txtCidade">
+        </div>
+
+        <div class="form-group">
+            <label for="txtComissao">Comissão:</label>
+            <input type="text" id="txtComissao" name="txtComissao" placeholder="Ex: 0.15">
+        </div>
+
+        <button type="submit" id="btnSalvar">Salvar Vendedor</button>
+        <a href="SalesmanServlet?acao=listar" class="btn-voltar">Voltar para Lista</a>
+    </form>
+
+    <script>
+        // Script inteligente que lê os parâmetros da URL (Query String)
+        const urlParams = new URLSearchParams(window.location.search);
+        
+        if (urlParams.has('id')) {
+            // Se veio um ID na URL, muda o título para "Editar" e preenche os campos
+            document.getElementById('tituloPagina').innerText = "Editar Vendedor";
+            document.getElementById('btnSalvar').innerText = "Atualizar Dados";
+            
+            document.getElementById('txtId').value = urlParams.get('id');
+            document.getElementById('txtNome').value = urlParams.get('nome');
+            document.getElementById('txtCidade').value = urlParams.get('cidade');
+            document.getElementById('txtComissao').value = urlParams.get('comissao');
+        }
+    </script>
+
+</body>
+</html>
